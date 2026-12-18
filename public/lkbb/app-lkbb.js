@@ -177,13 +177,14 @@ function hitung() {
   
   const st = $('status');
   if (!plafon) { st.textContent = ''; return; }
-  const cukup = total >= minAkhir, komOk = (likTambahan + likDepositDana) >= (plafon * MIN_TAMBAHAN);
+  const cukup = total >= minAkhir, komOk = (likTambahan + likDepositDana) >= (plafon * MIN_TAMBAHAN), depositDanaOk = likDepositDana >= (plafon * 0.1);
   st.className = cukup && komOk && memenuhiUtama? 'ok' : 'bad';
   st.textContent = cukup && komOk & memenuhiUtama
     ? 'Jaminan memenuhi ketentuan.'
     : [!cukup && 'Total jaminan kurang dari nilai jaminan minimal akhir.',
        //!komOk && 'Komposisi jaminan tambahan di bawah minimum 20%.'].filter(Boolean).join(' ');
        !komOk && 'Rasio Nilai Likuidasi Jaminan Deposit Dana dan/atau Jaminan Tambahan Min 20%.',
+       !depositDanaOk && 'Deposit Dana Min 10% dari Plafon.',
        !memenuhiUtama && 'Total Nilai Dasar Jaminan Utama belum memenuhi plafon. Mohon menambahkan Jaminan Utama atau menurunkan plafon'].filter(Boolean).join(' ');
 }
 
