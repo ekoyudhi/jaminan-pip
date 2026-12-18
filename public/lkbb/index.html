@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penghitungan Jaminan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>SIMULASI PENGHITUNGAN JAMINAN CALON PENYALUR LEMBAGA KEUANGAN BUKAN BANK (LKBB)</h1>
+
+<div class="scroll">
+<table class="head">
+  <tr><td>Nama Calon Penyalur</td><td><input id="nama" type="text" value="Koperasi XXXX"></td><td></td><td>Kategori LKBB : <select id="katLKBB"><option value="koperasi">Koperasi</option><option value="lkm">Lembaga Diawasi OJK</option></select></td></tr>
+  <tr><td>Plafon yang diminta</td><td><input id="plafon" class="num" inputmode="numeric" value="5.000.000.000"></td><td></td><td></td></tr>
+  <tr><td>Hasil Credit Scoring</td>
+    <td class="yellow"><select id="scoring">
+      <option value="1">Approve</option><option value="1.05">Near Approve</option><option value="1.1" selected>Near Reject</option>
+    </select></td>
+    <td class="pct" id="scoringPct">110%</td>
+    <td class="note">*) Approve 100% Near Approve 105% Near Reject 110%</td></tr>
+  <tr class="blue"><td>Nilai Jaminan Minimal setelah Credit Scoring</td><td><input id="minScoring" class="num" readonly></td><td></td><td></td></tr>
+  <tr><td>Pakai Penjaminan</td>
+    <td class="yellow"><select id="penjaminan"><option value="Ya">Ya</option><option value="Tidak" selected>Tidak</option></select></td>
+    <td class="pct" id="penjaminanPct">130%</td>
+    <td class="note">*) Jika Menggunakan Penjaminan Calon Penyalur Wajib membayar Premi/Imbal Jasa</td></tr>
+  <tr class="green"><td>Nilai Jaminan Minimal Akhir setelah Penjaminan</td><td><input id="minAkhir" class="num" readonly></td><td></td><td></td></tr>
+</table>
+</div>
+
+<h2>Jaminan Utama</h2>
+<div class="scroll">
+<table class="grid" id="tblUtama">
+  <thead><tr><th>No</th><th>Jenis Aset</th><th>Nilai Dasar Jaminan</th><th>Indikasi Likuidasi</th><th>Nilai Likuidasi</th><th>Komposisi</th><th>Ketentuan Komposisi</th><th>Nilai Likuidasi Yang Diterima</th><th>Keterangan</th><th class="x"></th></tr></thead>
+  <tbody></tbody>
+  <tfoot><tr><td></td><td>SubTotal Selain Deposit Dana</td><td class="r" id="totNilaiDasar"></td><td></td><td class="r" id="likUtama"></td><td class="r" id="komUtama"></td><td>Max 30%</td><td class="r" id="totUtama">0</td><td id="ketUtama"></td></tr></tfoot>
+  <tfoot><tr><td></td><td>SubTotal Deposit Dana</td><td class="r" id="totNilaiDasarDepositDana"></td><td></td><td class="r" id="likDepositDana"></td><td class="r" id="komDepositDana"></td><td>Min 10%</td><td class="r" id="totDepositDana">0</td><td id="ketDepositDana"></td></tr></tfoot>
+</table>
+</div>
+<button type="button" id="addUtama">+ Tambah baris</button>
+
+<h2>Jaminan Tambahan</h2>
+<div class="scroll">
+<table class="grid" id="tblTambahan">
+  <thead><tr><th>No</th><th>Jenis Aset</th><th>Nilai Dasar Jaminan</th><th>Indikasi Likuidasi</th><th>Nilai Likuidasi</th><th>Komposisi</th><th>Ketentuan Komposisi</th><th>Nilai Likuidasi Yang Diterima</th><th>Keterangan</th><th class="x"></th></tr></thead>
+  <tbody></tbody>
+  <tfoot><tr><td></td><td>Total</td><td></td><td></td><td class="r" id="likTambahan">0</td><td class="r" id="komTambahan">0%</td><td>Min 20%</td><td class="r" id="totTambahan">0</td><td id="ketTambahan">Untuk NonLJK Rasio Nilai Likuidasi Jaminan Deposit Dana dan/atau Jaminan Tambahan Min 20%</td></tr></tfoot>
+</table>
+</div>
+<button type="button" id="addTambahan">+ Tambah baris</button>
+
+<table class="summary">
+  <tr><td class="lbl">Total Jaminan Nilai Likuidasi Yang Diterima</td><td class="r" id="totalJaminan">0</td>
+      <td class="lbl2">Persentase Nilai Likuidasi Jaminan Yang Diterima Banding Plafon</td><td class="r" id="persen">0%</td></tr>
+</table>
+<p id="status"></p>
+
+<script src="app-lkbb.js"></script>
+</body>
+</html>

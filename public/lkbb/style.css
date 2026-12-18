@@ -1,0 +1,49 @@
+:root{--line:#222;--yellow:#ffff00;--blue:#87ceeb;--green:#92d96b;--bg:#fff;--fg:#111}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1b1b;--fg:#eee;--line:#bbb}}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;font:14px/1.3 "Calibri","Segoe UI",Arial,sans-serif;background-color: #ececec; color: #111;/*background:var(--bg);color:var(--fg)*/}
+h1{text-align:center;font-size:20px;margin:0 0 14px}
+h2{font-size:14px;font-weight:400;margin:22px 0 2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse}
+td,th{border:1px solid var(--line);padding:2px 4px;text-align:left;font-weight:400;vertical-align:top}
+input,select{font:inherit;color:inherit;background:transparent;border:0;width:100%;padding:2px 0;outline:0}
+input:focus,select:focus{outline:2px solid #2b6cb0;outline-offset:-1px}
+.head td:first-child{width:330px}
+.head td:nth-child(2){width:260px}
+.head td:nth-child(3),.head td:nth-child(4){border:0}
+.head .pct{text-align:right;width:70px}
+.head .note{white-space:nowrap}
+.head tr.blue td:first-child,.head tr.blue td:nth-child(2){background:var(--blue);color:#111}
+.head tr.green td:first-child,.head tr.green td:nth-child(2){background:var(--green);color:#111}
+.head .yellow{background:var(--yellow);color:#111}
+.head .yellow select{color:#111}
+.num,.r{text-align:right}
+.grid{width:100%;min-width:1100px}
+.grid th{white-space:nowrap}
+.grid td:first-child{width:36px;text-align:right}
+.grid .x{width:34px;border:0}
+.grid td.ro{text-align:right;white-space:nowrap}
+.grid tfoot td{height:24px}
+.grid td.ket{min-width:260px}
+button{font:inherit;margin-top:6px;padding:3px 10px;cursor:pointer}
+button.del{margin:0;padding:0 6px}
+.summary{margin-top:18px;width:100%;min-width:900px}
+.summary td{font-weight:700;border:0;border-top:1px solid var(--line)}
+.summary .lbl{width:50%}
+.summary .lbl2{text-align:right}
+.summary .r{white-space:nowrap}
+#status{font-weight:600;margin-top:10px}
+#status.ok{color:#1a7f37}#status.bad{color:#c62828}
+.warn{color:#c62828}
+.success{color: #1a7f37}
+table select {color:#1900ff}
+input.num.dasar, input#plafon.num, input[type="text"] {
+  width: 100%;
+/*   padding: 12px;
+  margin: 10px 0; */
+  box-sizing: border-box;
+  border: none;
+  background-color: #ffffff;
+  color: #1900ff;
+}
